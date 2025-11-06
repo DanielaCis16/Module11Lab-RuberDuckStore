@@ -1,0 +1,37 @@
+﻿@page
+@using System.Reflection
+@model RubberDuckStore.Pages.RubberDucksModel
+@{
+    ViewData["Title"] = "Rubber Ducks";
+}
+
+<!-- Main page heading-->
+<h1>Rubber Ducks for Debugging</h1>
+
+<!--Form that submits the duck the user selected via the POST method-->
+<form method="post">
+    <!--Dropdown list that binds to the SelectDuckId property & populates from Model.DuckList-->
+    <select asp-for="SelectedDuckId" asp-items="Model.DuckList" class="from-control">
+        <!--Default option when no duck is selected-->
+        <option value="">Select a Duck</option>
+    </select>
+
+    <!--Submit button - send form and show selected duck details-->
+    <button type="submit" class="btn btn-primary mt-2">Show Duck</button>
+</form>
+
+<!-- Conditional section (using an if statement) to decide if a duck's been selected.
+And if so, display the duck details when the page refreshes-->
+@if (Model.SelectedDuck != null)
+{
+    <div class="mt-4">
+        <!--Display duck's name as a heading-->
+        <h2>@Model.SelectedDuck.Name</h2>
+        <!--Display duck's description-->
+        <p>@Model.SelectedDuck.Description</p>
+        <!--Display price formatted-->
+        <p>Price: $@Model.SelectedDuck.Price.ToString("F2")</p>
+        <!--Display duck's image-->
+        <img src="/images/@Model.SelectedDuck.ImageFileName" alt="@Model.SelectedDuck.Name" style="max-width: 300px;"/>
+    </div>
+}
